@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রো-OCR: ছবি থেকে টেক্সট বের করার ওয়েবসাইট</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tesseract.js (v5) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>প্রো-OCR</h1>
+            <p>যেকোনো ছবি থেকে অত্যন্ত নির্ভুলভাবে লেখা (Text) বের করুন। বাংলা, ইংরেজি, আরবি এবং উর্দু সাপোর্টেড।</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    </div>
+                    <span class="drop-text">এখানে ছবি টেনে আনুন অথবা <strong>ব্রাউজ করুন</strong></span>
+                    <input type="file" id="file-input" accept="image/*" multiple hidden>
+                </div>
+                <div class="preview-container" id="preview-container" style="display: none;">
+                    <div id="image-preview-grid" class="image-preview-grid"></div>
+                    <p id="file-count-text">০ টি ছবি নির্বাচিত</p>
+                    <div class="preview-actions">
+                        <button id="add-more-btn" class="btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            আরও যোগ করুন
+                        </button>
+                        <button id="remove-image" class="btn-secondary">সব মুছে ফেলুন</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="form-group">
+                    <label for="language-select">ছবির ভাষা নির্বাচন করুন:</label>
+                    <select id="language-select">
+                        <option value="ben">বাংলা (Bengali)</option>
+                        <option value="eng">English (ইংরেজি)</option>
+                        <option value="ben+eng" selected>বাংলা + English (মিশ্রিত)</option>
+                        <option value="ara">Arabic (আরবি)</option>
+                        <option value="urd">Urdu (উর্দু)</option>
+                        <option value="ara+urd">Arabic + Urdu</option>
+                    </select>
+                </div>
+                <button id="extract-btn" class="btn-primary" disabled>টেক্সট বের করুন (Extract Text)</button>
+            </div>
+
+            <div class="progress-section" id="progress-section" style="display: none;">
+                <p id="progress-text">প্রস্তুত হচ্ছে...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <div class="result-header">
+                    <h3>ফলাফল:</h3>
+                    <div class="result-actions">
+                        <button id="copy-btn" class="btn-icon" title="কপি করুন" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            কপি
+                        </button>
+                        <button id="download-btn" class="btn-icon" title="ডাউনলোড করুন" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            ডাউনলোড
+                        </button>
+                    </div>
+                </div>
+                <textarea id="result-text" placeholder="এখানে এক্সট্রাক্ট করা টেক্সট দেখা যাবে..." readonly></textarea>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by Tesseract.js | সম্পূর্ণ অফলাইন এবং ব্রাউজারে কাজ করে, কোনো ডেটা সার্ভারে সেভ হয় না।</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
